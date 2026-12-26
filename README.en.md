@@ -98,6 +98,10 @@ async function classifyFile(file: File, caption = '') {
 
 Call `const result = await classifyFile(file, '全体区画図')`. Use `result.category` for the label and `result.needsReview` to decide whether the image goes into the review queue.
 
+### Use decoded pixels in Node.js
+
+The [decoded raster example](example/decoded-raster.mjs) converts packed, row-major 8-bit RGB bytes to RGBA by adding alpha 255; existing RGBA alpha is preserved. Convert grayscale, padded rows, or premultiplied alpha to packed RGB or straight-alpha RGBA in your chosen decoder first. No decoder is required by the library. From a checkout, run `npm ci` then `node example/decoded-raster.mjs` to try synthetic decoder output.
+
 ### Pass in TIFF or HEIC images
 
 Convert locally with ImageMagick. HEIC requires a build with HEIC decoding enabled. The selector `[0]` takes the first image. Use `[1]` for the second TIFF page. Select the resulting PNG in the demo or pass it to the function above.

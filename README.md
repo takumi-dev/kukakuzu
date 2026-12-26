@@ -100,6 +100,10 @@ async function classifyFile(file: File, caption = '') {
 
 呼び出し側では `const result = await classifyFile(file, '全体区画図')` として、`result.category` を一覧のラベル、`result.needsReview` を確認待ちリストに加える条件に使えます。
 
+### Node.jsで展開済みの画素を渡す
+
+[変換例](example/decoded-raster.mjs) は行ごとに隙間なく並んだ8ビットRGBに透明度255を追加し、RGBAの場合は元の透明度を保持します。グレースケール、行のパディング付きデータ、乗算済みアルファは、使用するデコーダでRGBまたは乗算されていないRGBAに変換してください。ライブラリにデコーダの依存関係はありません。リポジトリで `npm ci` の後に `node example/decoded-raster.mjs` を実行すると、合成データで試せます。
+
 ### TIFF・HEICから渡す場合
 
 手元のImageMagickでPNGに変換する例です。HEICは読み込みに対応したビルドが必要です。`[0]` は先頭の画像を指定します。TIFFの2ページ目なら `[1]` に変えます。生成したPNGをデモで選ぶか、上の関数に渡してください。
